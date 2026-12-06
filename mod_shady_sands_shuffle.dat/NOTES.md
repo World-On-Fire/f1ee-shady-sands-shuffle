@@ -1,8 +1,8 @@
 # Shady Sands Shuffle: world map files
 
-One folder, `mod_shady_sands_shuffle.dat`, holds both copies of the encounter-tile override. FISSION reads the files at the top of the folder. Et Tu reads only `ettu\`. Neither game reads the other's files.
+One folder, `mod_shady_sands_shuffle.dat`, holds both copies of the world-map change. FISSION reads the files at the top of the folder. Et Tu reads only `ettu\`. Neither game reads the other's files.
 
-This mod does not add a location, move a town marker, or ship scripts, maps, or dialogue.
+This mod does not add a location. It moves four towns that are already in the game.
 
 ## What each file does
 
@@ -10,11 +10,31 @@ This mod does not add a location, move a town marker, or ship scripts, maps, or 
 | --- | --- | --- |
 | `data\mod_shady_sands_shuffle.cfg` | FISSION | Mod name and description. The `name` value matches the folder. |
 | `data\worldmap_patch.txt` | FISSION | Partial world map patch. Only the squares listed in it are replaced. |
+| `data\city_shady_sands_shuffle.txt` | FISSION | Moves Vault 13, Shady Sands, the Raiders, and Vault 15. Matched by `area_name`. |
 | `ettu\data\WORLDMAP.TXT` | Et Tu | Full world map file. sfall uses this instead of the game's copy. |
+| `ettu\data\CITY.TXT` | Et Tu | Full city file. sfall uses this instead of the game's copy. |
+| `ettu\scripts\gl_car.int` | Et Tu | Car parking. The four towns use their new coordinates. |
+| `ettu\scripts\DUC.int` | Et Tu | Duc's escort to Shady Sands. Travel time uses 623,72. |
+| `ettu\scripts\LANCE.int` | Et Tu | Lance's escort to Shady Sands or the Raiders. |
 
 FISSION loads every `data\worldmap_*.txt` in an enabled mod and applies those squares on top of the base map. `worldmap_patch.txt` is that patch.
 
-Et Tu has no partial merge. `WORLDMAP.TXT` is the whole table: frequencies, encounter-table headers, and all 20 tiles. The tile edits match `worldmap_patch.txt`, including the City square. Encounter-table bodies in that file are empty (`enc_00=`), as they were in the file this mod kept.
+Et Tu has no partial merge. `WORLDMAP.TXT` is the whole table: frequencies, encounter-table headers, and all 20 tiles. The tile edits match `worldmap_patch.txt`, including the City square and the four vacated town squares. Encounter-table bodies in that file are empty (`enc_00=`), as they were in the file this mod kept. `CITY.TXT` is fo1_base's city file with five `world_pos` values changed.
+
+## The four towns
+
+Squares are 50 pixels. A town coordinate is the upper-left corner of its square plus 23,22. Mariposa stays at square column 3, row 1 (173,72).
+
+| Town | New square | `world_pos` | Old square, now an encounter tile |
+| --- | --- | --- | --- |
+| Vault 13 | (9, 1) | 473,72 | 823,72. Tile 2, subtile 2_1. Mountain, Rare, table 4 (Mountain Vault). |
+| Shady Sands | (12, 1) | 623,72 | 1073,72. Tile 3, subtile 0_1. Desert, Common, table 5 (Desert Shady). |
+| Raiders | (13, 3) | 673,172 | 1123,172. Tile 3, subtile 1_3. Desert, Uncommon, table 6 (Desert Raiders). |
+| Vault 15 | (15, 1) | 773,72 | 1273,72. Tile 3, subtile 4_1. Desert, Frequent, table 0 (Desert North). |
+
+The squares the towns move onto are not in the patch. FISSION's city file repeats each area's entrances, town-map art, and nameplate row, and changes `world_pos`. Et Tu's city file is the whole list. The Shady Sands radscorpion cave, which starts hidden, moves from 1042,74 to 592,74 so it stays 31 pixels west and 2 south of Shady Sands.
+
+`gl_car.ssl`, `DUC.ssl`, and `LANCE.ssl` are Et Tu's scripts with those coordinates changed, compiled with `-q -l -p -s -O1`. The `.int` files next to them are what the game loads.
 
 ## The City square
 

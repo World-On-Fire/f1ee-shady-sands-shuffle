@@ -916,7 +916,8 @@ walk_mask_name=wrldmp02
 1_4=Mountain,No_Fill,Uncommon,Uncommon,Uncommon,2
 1_5=Mountain,No_Fill,Common,Common,Common,2
 2_0=Mountain,No_Fill,Rare,Rare,Rare,4
-2_1=Mountain,No_Fill,None,None,None,4
+; Vault 13's old square. Mountain Vault, same rate as the squares around it.
+2_1=Mountain,No_Fill,Rare,Rare,Rare,4
 2_2=Mountain,No_Fill,Rare,Rare,Rare,4
 2_3=Mountain,No_Fill,Uncommon,Uncommon,Uncommon,4
 2_4=Desert,No_Fill,Uncommon,Uncommon,Uncommon,4
@@ -953,7 +954,8 @@ art_idx=342
 encounter_difficulty=-300
 walk_mask_name=wrldmp03
 0_0=Desert,No_Fill,Common,Common,Common,5
-0_1=Desert,No_Fill,None,None,None,5
+; Shady Sands' old square. Desert Shady, same rate as the squares north and east.
+0_1=Desert,No_Fill,Common,Common,Common,5
 0_2=Desert,No_Fill,Uncommon,Uncommon,Uncommon,5
 0_3=Desert,No_Fill,Uncommon,Uncommon,Uncommon,0
 0_4=Desert,No_Fill,Uncommon,Uncommon,Uncommon,0
@@ -961,7 +963,8 @@ walk_mask_name=wrldmp03
 1_0=Desert,No_Fill,Common,Common,Common,5
 1_1=Desert,No_Fill,Common,Common,Common,5
 1_2=Mountain,No_Fill,Uncommon,Uncommon,Uncommon,5
-1_3=Desert,No_Fill,None,None,None,6
+; The Raiders' old square. Desert Raiders, same rate as the square south of it.
+1_3=Desert,No_Fill,Uncommon,Uncommon,Uncommon,6
 1_4=Desert,No_Fill,Uncommon,Uncommon,Uncommon,6
 1_5=Mountain,No_Fill,Uncommon,Uncommon,Uncommon,2
 2_0=Desert,No_Fill,Common,Common,Common,0
@@ -977,7 +980,8 @@ walk_mask_name=wrldmp03
 3_4=Desert,No_Fill,Uncommon,Uncommon,Uncommon,2
 3_5=Desert,No_Fill,Uncommon,Uncommon,Uncommon,0
 4_0=Desert,No_Fill,Frequent,Frequent,Frequent,0
-4_1=Desert,No_Fill,None,None,None,0
+; Vault 15's old square. Desert North, same rate as the squares north and east.
+4_1=Desert,No_Fill,Frequent,Frequent,Frequent,0
 4_2=Desert,No_Fill,Uncommon,Uncommon,Uncommon,0
 4_3=Desert,No_Fill,Common,Common,Common,0
 4_4=Desert,No_Fill,Common,Common,Common,0
