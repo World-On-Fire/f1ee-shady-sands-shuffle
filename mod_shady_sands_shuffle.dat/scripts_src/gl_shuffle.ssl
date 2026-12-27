@@ -1,0 +1,31 @@
+/*
+   Shady Sands Shuffle (FISSION build) - global script.
+
+   Necropolis stays southwest of Lost Hills. The Hub takes Necropolis's
+   old square. The Hub's old square stays empty. Runs when a game loads
+   and on every map enter, because a save keeps the old coordinates.
+   wm_area_set_pos does not change known/visited flags.
+
+   The numbers are FISSION area slots (data/lists/area_list.txt):
+   5 = 05_Necropolis, 6 = 06_The Hub.
+*/
+
+procedure start;
+procedure map_enter_p_proc;
+procedure place_towns;
+
+procedure place_towns begin
+   wm_area_set_pos(5, 473, 622);
+   wm_area_set_pos(6, 1123, 672);
+end
+
+procedure start begin
+   set_global_script_type(0);
+   if (game_loaded) then begin
+      call place_towns;
+   end
+end
+
+procedure map_enter_p_proc begin
+   call place_towns;
+end

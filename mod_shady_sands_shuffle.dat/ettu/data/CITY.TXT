@@ -1,9 +1,7 @@
-; Shady Sands Shuffle. Vault 13, Shady Sands, the Raiders, and Vault 15 are moved.
-; Vault 13 is six squares east of Mariposa (473,72). Shady Sands is three squares
-; east of that (623,72). The Raiders are one square east and two south of Shady
-; Sands (673,172). Vault 15 is three squares east of Shady Sands (773,72).
-; The radscorpion cave stays 31 pixels west and 2 south of Shady Sands (592,74).
-; Every other area is fo1_base's copy.
+; Shady Sands Shuffle. Necropolis moves southwest of Lost Hills (473,622).
+; The Hub moves to Necropolis's old square (1123,672). The Hub's old square
+; stays empty. Vault 13, Vault 15, Shady Sands, the Raiders, and the
+; radscorpion cave stay at fo1_base coordinates. Every other area is fo1_base's copy.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ; Defines the area's initial state.  If a map is "On" it is visible on the World Map.
@@ -15,7 +13,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 [Area 00]
 area_name=00_Vault 13
-world_pos=473,72
+world_pos=823,72
 start_state=On
 size=Large
 townmap_art_idx=469
@@ -27,7 +25,7 @@ entrance_3=Off,321,210,VAULT13,2,17312,2
 
 [Area 01]
 area_name=01_Vault 15
-world_pos=773,72
+world_pos=1273,72
 start_state=On
 size=Large
 townmap_art_idx=470
@@ -39,7 +37,7 @@ entrance_3=Off,310,193,VAULTBUR,2,17308,2
 
 [Area 02]
 area_name=02_Shady Sands
-world_pos=623,72
+world_pos=1073,72
 start_state=On
 size=Large
 townmap_art_idx=471
@@ -62,7 +60,7 @@ entrance_2=Off,109,277,JUNKCSNO,0,18899,0
 
 [Area 04]
 area_name=04_Raiders
-world_pos=673,172
+world_pos=1123,172
 start_state=On
 size=Large
 townmap_art_idx=473
@@ -71,7 +69,7 @@ entrance_0=On,253,404,RAIDERS,0,26696,0
 
 [Area 05]
 area_name=05_Necropolis
-world_pos=1123,672
+world_pos=473,622
 start_state=On
 size=Large
 townmap_art_idx=474
@@ -83,7 +81,7 @@ entrance_3=Off,-1,-1,VAULTNEC,-1,-1,0
 
 [Area 06]
 area_name=06_Hub
-world_pos=873,722
+world_pos=1123,672
 start_state=On
 size=Large
 townmap_art_idx=475
@@ -663,7 +661,7 @@ entrance_0=On,124,293,SCRAPHEAP,-1,-1,0
 ; Only available if satellite quest locations are activated
 [Area 61]
 area_name=Shady Sands Radscorpion Cave
-world_pos=592,74
+world_pos=1042,74
 start_state=Off
 size=Small
 townmap_art_idx=-1

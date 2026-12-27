@@ -89,13 +89,13 @@ procedure car_travel_check_hook begin
          debug("Car ran out of fuel - Callback on mouse button press.");
 
          townArray := [
-         473,  72,   "VAULT 13",   MAP_V13ENT,
-         773,  72,   "VAULT 15",   MAP_VAULTENT,
-         623,  72,   "SHADY",      MAP_SHADYW,
+         823,  72,   "VAULT 13",   MAP_V13ENT,
+         1273, 72,   "VAULT 15",   MAP_VAULTENT,
+         1073, 72,   "SHADY",      MAP_SHADYW,
          873,  522,  "JUNKTOWN",   MAP_JUNKENT,
-         673,  172,  "RAIDERS",    MAP_RAIDERS,
-         1123, 672,  "NECROPOLIS", MAP_HOTEL,
-         873,  722,  "HUB",        MAP_HUBENT,
+         1123, 172,  "RAIDERS",    MAP_RAIDERS,
+         473,  622,  "NECROPOLIS", MAP_HOTEL,
+         1123, 672,  "HUB",        MAP_HUBENT,
          623,  472,  "BOS",        MAP_BROHDENT,
          173,  72,   "MARIPOSA",   MAP_MBENT,
          1223, 1272, "GLOW",       MAP_GLOWENT,

@@ -80,17 +80,3 @@
 3_2=Desert,No_Fill,Uncommon,Uncommon,Uncommon,8
 3_3=Desert,No_Fill,Uncommon,Uncommon,Uncommon,8
 3_4=Desert,No_Fill,Uncommon,Uncommon,Uncommon,8
-
-; Old town squares, now ordinary encounter squares. The towns have moved.
-; Rates match the neighboring square of the same zone. Fill stays No_Fill.
-; Vault 13's old square (823,72) is tile 2, subtile 2_1: Mountain Vault.
-[Tile 2]
-2_1=Mountain,No_Fill,Rare,Rare,Rare,4
-
-; Shady Sands' old square (1073,72) is tile 3, subtile 0_1: Desert Shady.
-; The Raiders' old square (1123,172) is tile 3, subtile 1_3: Desert Raiders.
-; Vault 15's old square (1273,72) is tile 3, subtile 4_1: Desert North.
-[Tile 3]
-0_1=Desert,No_Fill,Common,Common,Common,5
-1_3=Desert,No_Fill,Uncommon,Uncommon,Uncommon,6
-4_1=Desert,No_Fill,Frequent,Frequent,Frequent,0
