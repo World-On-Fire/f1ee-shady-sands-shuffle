@@ -2,7 +2,7 @@
 
 One folder, `mod_shady_sands_shuffle.dat`, holds both copies of the world-map change. FISSION reads the files at the top of the folder. Et Tu reads only `ettu\`. Neither game reads the other's files.
 
-This mod does not add a location. It moves Necropolis and the Hub.
+This mod does not add a location. It moves Necropolis and the Hub. The Et Tu copy also adds the South Coast row: tiles 20–23 under the existing 20-tile map.
 
 ## What each file does
 
@@ -13,14 +13,17 @@ This mod does not add a location. It moves Necropolis and the Hub.
 | `data\city_shady_sands_shuffle.txt` | FISSION | Moves Necropolis and the Hub. Matched by `area_name`. |
 | `scripts\gl_shuffle.int` | FISSION | Moves Necropolis and the Hub again on load, so a save keeps the new squares. |
 | `scripts_src\gl_shuffle.ssl` | nobody | Source for the FISSION global script. |
-| `ettu\data\WORLDMAP.TXT` | Et Tu | Full world map file. sfall uses this instead of the game's copy. |
+| `ettu\data\WORLDMAP.TXT` | Et Tu | Full world map file. sfall uses this instead of the game's copy. Includes tiles 20–23. |
 | `ettu\data\CITY.TXT` | Et Tu | Full city file. sfall uses this instead of the game's copy. |
+| `ettu\data\wrldmp20.msk`–`wrldmp23.msk` | Et Tu | Walk masks for the South Coast tiles. |
+| `ettu\art\intrface\INTRFACE.LST` | Et Tu | Full interface art list. fo1_base's list plus `wrldmp20.frm`–`wrldmp23.frm` at indices 508–511. |
+| `ettu\art\intrface\wrldmp20.frm`–`wrldmp23.frm` | Et Tu | South Coast world-map tiles, 350×300. |
 | `ettu\scripts\gl_shuffle.int` | Et Tu | Moves Necropolis and the Hub on load. Marks the Hub visited after a Hub map. |
 | `ettu\scripts\gl_car.int` | Et Tu | Car parking. Necropolis and the Hub use their new coordinates. |
 
 FISSION loads every `data\worldmap_*.txt` in an enabled mod and applies those squares on top of the base map. `worldmap_patch.txt` is that patch.
 
-Et Tu has no partial merge. `WORLDMAP.TXT` is the whole table: frequencies, encounter-table headers, and all 20 tiles. The tile edits match `worldmap_patch.txt`, including the City square. Encounter-table bodies in that file are empty (`enc_00=`), as they were in the file this mod kept. `CITY.TXT` is fo1_base's city file with two `world_pos` values changed.
+Et Tu has no partial merge. `WORLDMAP.TXT` is the whole table: frequencies, encounter-table headers, and tiles 0–23. Tiles 0–19 keep the shuffle edits from `worldmap_patch.txt`, including the City square. Tiles 20–23 are the South Coast row. `num_horizontal_tiles` stays 4, so that row sits under tiles 16–19 and existing town coordinates stay valid. Encounter-table bodies in that file are empty (`enc_00=`), as they were in the file this mod kept. `CITY.TXT` is fo1_base's city file with two `world_pos` values changed. `INTRFACE.LST` is fo1_base's list with four lines added. FISSION does not load tiles 20–23.
 
 ## The two towns
 
@@ -54,6 +57,10 @@ These describe encounter zones, not town-marker positions.
 - **473,622** (tile 9, subtile 2_0): City, no encounters. Desert around it, including tile 5 subtile 2_5, uses table 9.
 - **1123,672** (tile 11, subtile 1_1) and the old Necropolis patch on tile 7: table 8. City terrain north, east, and south of tile 11 subtile 1_1 stays as listed so those squares use table 8.
 - **Tile 10**, the old Hub zone: table 0 (Desert North), except subtile 3_2, the City square above. Squares that were already Desert North or Boneyard are left as they were. Tile 10 subtiles 6_0, 6_1, and 6_2 stay on table 8.
+
+## South Coast row
+
+Et Tu only. Tiles 20–23 are one row of four tiles, 1400×300 pixels, under the old southern edge. Tile 20 is `art_idx=508` and `walk_mask_name=wrldmp20`; tiles 21–23 follow as 509–511 and `wrldmp21`–`wrldmp23`. Tiles 20–22 are ocean. Tile 23 is ocean and mountain. Every new subtile uses encounter rate `None`. The FISSION patch does not include this row.
 
 ## Install
 
